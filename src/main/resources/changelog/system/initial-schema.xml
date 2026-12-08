@@ -3,11 +3,17 @@
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
+  <!--
+    systemSchemaName is passed by SystemSchemaInitializer from folio.system.schemaName (SYSTEM_SCHEMA_NAME),
+    defaulting to mod_search__system. validCheckSum ANY keeps databases that applied the former hard-coded
+    version of this changeset valid.
+  -->
   <changeSet id="MSEARCH-887@@create-tenant-table" author="pavlo_smahin">
+    <validCheckSum>ANY</validCheckSum>
     <sql>
-      CREATE SCHEMA IF NOT EXISTS mod_search__system;
+      CREATE SCHEMA IF NOT EXISTS ${systemSchemaName};
     </sql>
-    <createTable tableName="known_tenant" schemaName="mod_search__system">
+    <createTable tableName="known_tenant" schemaName="${systemSchemaName}">
       <column name="id" type="VARCHAR(255)">
         <constraints nullable="false" primaryKey="true" primaryKeyName="pk_known_tenant"/>
       </column>

@@ -66,7 +66,7 @@ folio:
   exchange:
     enabled: true
   system:
-    schemaName: mod_search__system
+    schemaName: ${SYSTEM_SCHEMA_NAME:mod_search__system}
     change-log: classpath:changelog/changelog-system.xml
   search-config:
     initial-languages: ${INITIAL_LANGUAGES:eng}

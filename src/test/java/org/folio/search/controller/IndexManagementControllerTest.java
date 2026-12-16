@@ -43,8 +43,12 @@ import org.folio.search.domain.dto.UpdateMappingsRequest;
 import org.folio.search.exception.SearchOperationException;
 import org.folio.search.model.types.ReindexEntityType;
 import org.folio.search.model.types.ResourceType;
+import org.folio.search.repository.IndexNameProvider;
+import org.folio.search.repository.IndexRepository;
 import org.folio.search.service.IndexService;
+import org.folio.search.service.ReconciliationService;
 import org.folio.search.service.ResourceService;
+import org.folio.search.service.metadata.ResourceDescriptionService;
 import org.folio.search.service.reindex.ReindexService;
 import org.folio.search.service.reindex.ReindexStatusService;
 import org.folio.spring.integration.XOkapiHeaders;
@@ -82,6 +86,14 @@ class IndexManagementControllerTest {
   private ReindexStatusService reindexStatusService;
   @MockitoBean
   private SystemUserScopedExecutionService executionService;
+  @MockitoBean
+  private IndexRepository indexRepository;
+  @MockitoBean
+  private IndexNameProvider indexNameProvider;
+  @MockitoBean
+  private ResourceDescriptionService resourceDescriptionService;
+  @MockitoBean
+  private ReconciliationService reconciliationService;
 
   @Test
   void submitReindexFull_positive() throws Exception {

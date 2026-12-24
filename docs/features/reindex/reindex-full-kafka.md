@@ -144,6 +144,11 @@ Size these together so that **`(mod-inventory-storage task count) × (verticle -
 
 For every variable including retry tuning, see the [Configuration Reference](../reindex.md#configuration-reference). The shared PostgreSQL pool settings `DB_MAXSHAREDPOOLSIZE` and `DB_QUERYTIMEOUT` also apply — see [Shared database settings](../reindex.md#shared-database-settings).
 
+### Tested configuration
+
+For the configuration used in performance testing, see the
+[MSK (Kafka) section of the performance report](https://folio-org.atlassian.net/wiki/spaces/FOLIJET/pages/1842053122/TRILIUM+ECS-member+tenant+reindex#Full-reindex-(ECS-reindex-branch).1).
+
 ## Related
 
 - [Failed Merge Reindex](reindex-failed-merge.md) — retry ranges left in `MERGE_FAILED` after this reindex

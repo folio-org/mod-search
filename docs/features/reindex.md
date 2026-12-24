@@ -1,7 +1,7 @@
 ---
 feature_id: reindex
 title: Reindex
-updated: 2026-07-06
+updated: 2026-12-24
 ---
 
 # Reindex
@@ -170,6 +170,20 @@ Content-Type: application/json
 
 - Kafka listener processing uses retry backoff (`KAFKA_RETRY_INTERVAL_MS`, `KAFKA_RETRY_DELIVERY_ATTEMPTS`).
 - Non-recoverable processing errors mark the affected merge range as `MERGE_FAILED`. Retrying via `POST /search/index/instance-records/reindex/merge/failed` — see [Failed Merge Reindex](reindex/reindex-failed-merge.md).
+
+## Performance Test Results
+
+Tested configurations for mod-search and mod-inventory-storage are recorded in the
+[Trillium reindex performance report](https://folio-org.atlassian.net/wiki/spaces/FOLIJET/pages/1842053122/TRILIUM+ECS-member+tenant+reindex).
+Despite its title, the report covers more than the ECS member tenant reindex:
+
+| Reindex type       | Report section |
+|--------------------|----------------|
+| Full — Kafka       | [MSK (Kafka) configuration](https://folio-org.atlassian.net/wiki/spaces/FOLIJET/pages/1842053122/TRILIUM+ECS-member+tenant+reindex#Full-reindex-(ECS-reindex-branch).1) |
+| Full — S3          | [Reindex using S3 as data layer](https://folio-org.atlassian.net/wiki/spaces/FOLIJET/pages/1842053122/TRILIUM+ECS-member+tenant+reindex#Reindex-using-S3-as-data-layer) |
+| ECS member tenant  | [Member tenant reindex](https://folio-org.atlassian.net/wiki/spaces/FOLIJET/pages/1842053122/TRILIUM+ECS-member+tenant+reindex#Member-tenant-reindex.1) |
+
+These values were tuned for one test environment (see the report's Appendix). Treat them as a starting point, not as defaults.
 
 ## Configuration Reference
 

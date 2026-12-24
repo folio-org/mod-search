@@ -69,6 +69,13 @@ The `indexSettings` override applies here too (pass it in the [Step 1](#step-1-t
 
 The underlying mode's merge and upload tuning variables also apply — see [Full Reindex — Kafka › Performance](reindex-full-kafka.md#performance) (including [Scaling consumers and partitions](reindex-full-kafka.md#scaling-consumers-and-partitions) and [mod-inventory-storage configuration](reindex-full-kafka.md#mod-inventory-storage-configuration)), the shared [database settings](../reindex.md#shared-database-settings) (`DB_MAXSHAREDPOOLSIZE`, `DB_QUERYTIMEOUT`), and the full [Configuration Reference](../reindex.md#configuration-reference).
 
+### Tested configuration
+
+For performance testing results, see the
+[Member tenant reindex section of the performance report](https://folio-org.atlassian.net/wiki/spaces/FOLIJET/pages/1842053122/TRILIUM+ECS-member+tenant+reindex#Member-tenant-reindex.1).
+The test reused the [MSK (Kafka) configuration](https://folio-org.atlassian.net/wiki/spaces/FOLIJET/pages/1842053122/TRILIUM+ECS-member+tenant+reindex#Full-reindex-(ECS-reindex-branch).1)
+and kept the default staging migration settings.
+
 ## Constraints
 
 - Full reindex requested directly on a member tenant (i.e., with the member's tenant header and no `tenantId` field) is rejected.
